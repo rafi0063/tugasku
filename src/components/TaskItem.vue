@@ -21,6 +21,7 @@ defineEmits(['toggle'])
     </button>
     <div class="min-w-0 flex-1">
       <p class="truncate text-sm font-medium" :class="task.done ? 'text-slate-400 dark:text-slate-500 line-through' : 'text-slate-900 dark:text-slate-100'">{{ task.title }}</p>
+      <p v-if="task.note" class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400" :title="task.note">{{ task.note }}</p>
       <p class="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{{ formatDateTime(task.createdAt) }}</p>
     </div>
     <RouterLink

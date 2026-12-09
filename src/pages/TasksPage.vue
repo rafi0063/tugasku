@@ -31,8 +31,8 @@ const emptyText = computed(() => {
   return { title: 'Belum ada tugas', description: 'Tulis tugas pertamamu di kolom di atas.' }
 })
 
-function handleAdd(title) {
-  addTask(title)
+function handleAdd(title, note) {
+  addTask(title, note)
   if (filter.value === 'done') filter.value = 'all'
   showToast('Tugas baru ditambahkan.')
 }
