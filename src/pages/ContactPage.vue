@@ -43,8 +43,8 @@ function submit() {
     <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
       <section>
         <p class="eyebrow">Kontak</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Ada yang ingin kamu sampaikan?</h1>
-        <p class="mt-3 max-w-md text-base text-slate-500">Punya pertanyaan tentang TugasKu atau ide agar lebih baik? Tulis pesanmu di sini.</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">Ada yang ingin kamu sampaikan?</h1>
+        <p class="mt-3 max-w-md text-base text-slate-500 dark:text-slate-400">Punya pertanyaan tentang TugasKu atau ide agar lebih baik? Tulis pesanmu di sini.</p>
         <div class="mt-8 space-y-5">
           <ContactPoint icon="message" title="Pertanyaan penggunaan" description="Ceritakan bagian yang ingin kamu pahami." />
           <ContactPoint icon="bulb" title="Saran dan masukan" description="Bantu kami melihat apa yang bisa diperbaiki." />
@@ -52,7 +52,7 @@ function submit() {
       </section>
 
       <section class="card p-6 sm:p-7">
-        <h2 class="text-lg font-semibold text-slate-900">Kirim pesan</h2>
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Kirim pesan</h2>
         <form class="mt-5 space-y-4" novalidate @submit.prevent="submit">
           <div>
             <label for="contact-name" class="form-label">Nama</label>

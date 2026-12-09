@@ -47,19 +47,19 @@ function handleClear() {
 
 <template>
   <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:py-14">
-    <p class="flex items-center gap-1.5 text-xs text-slate-500">
+    <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
       <AppIcon name="calendar" :size="14" /> {{ today }}
     </p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Daftar Tugas Hari Ini</h1>
-    <p class="mt-1 text-sm text-slate-500">Catat dan selesaikan tugasmu satu per satu</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Daftar Tugas Hari Ini</h1>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Catat dan selesaikan tugasmu satu per satu</p>
 
     <!-- Belum masuk: form tambah tugas diganti ajakan untuk masuk atau daftar. -->
     <div v-if="!isLoggedIn" class="card mt-6 flex flex-col items-center px-6 py-10 text-center">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
         <AppIcon name="plus" :size="22" />
       </span>
-      <p class="mt-4 text-sm font-semibold text-slate-900">Masuk dulu untuk menambahkan tugas</p>
-      <p class="mt-1 max-w-sm text-sm text-slate-500">Setiap akun punya daftar tugasnya sendiri. Masuk atau buat akun baru untuk mulai mencatat.</p>
+      <p class="mt-4 text-sm font-semibold text-slate-900 dark:text-slate-100">Masuk dulu untuk menambahkan tugas</p>
+      <p class="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">Setiap akun punya daftar tugasnya sendiri. Masuk atau buat akun baru untuk mulai mencatat.</p>
       <div class="mt-5 flex flex-wrap justify-center gap-3">
         <RouterLink :to="{ name: 'login', query: { redirect: '/tugas' } }" class="btn-primary">Masuk untuk Menambah Tugas</RouterLink>
         <RouterLink :to="{ name: 'register' }" class="btn-secondary">Daftar Akun</RouterLink>
@@ -70,7 +70,7 @@ function handleClear() {
       <TaskForm class="mt-6" @add="handleAdd" />
 
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs text-slate-500">{{ remainingCount }} tugas tersisa • {{ completedCount }} selesai</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">{{ remainingCount }} tugas tersisa • {{ completedCount }} selesai</p>
         <TaskFilter v-model="filter" />
       </div>
 
@@ -88,7 +88,7 @@ function handleClear() {
       <EmptyState v-else class="mt-4" v-bind="emptyText" />
 
       <div v-if="completedCount > 0" class="mt-6 flex justify-center">
-        <button type="button" class="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-500 hover:bg-red-50 hover:text-red-600" @click="confirmClear = true">
+        <button type="button" class="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600" @click="confirmClear = true">
           <AppIcon name="trash" :size="14" /> Hapus semua yang selesai
         </button>
       </div>

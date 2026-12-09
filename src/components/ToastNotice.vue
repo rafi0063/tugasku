@@ -16,7 +16,7 @@ const { toast, hideToast } = useToast()
       <div
         v-if="toast"
         :key="toast.id"
-        class="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg"
+        class="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg dark:bg-slate-800 dark:ring-1 dark:ring-slate-700"
       >
         <AppIcon :name="toast.type === 'error' ? 'alert' : 'check-circle'" :size="18" :class="toast.type === 'error' ? 'text-red-300' : 'text-emerald-300'" />
         <span>{{ toast.message }}</span>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Papan rencana dengan kalender dan daftar tugas">
+  <rect x="40" y="40" width="400" height="280" rx="140" fill="#6366f1" opacity="0.12"/>
+
+  <!-- kalender -->
+  <rect x="78" y="88" width="170" height="180" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <path d="M78 104a16 16 0 0 1 16-16h138a16 16 0 0 1 16 16v26H78z" fill="#4f46e5"/>
+  <rect x="112" y="76" width="8" height="24" rx="4" fill="#312e81"/>
+  <rect x="206" y="76" width="8" height="24" rx="4" fill="#312e81"/>
+  <g fill="#e2e8f0">
+    <rect x="96" y="146" width="22" height="18" rx="4"/><rect x="128" y="146" width="22" height="18" rx="4"/>
+    <rect x="160" y="146" width="22" height="18" rx="4"/><rect x="192" y="146" width="22" height="18" rx="4"/>
+    <rect x="96" y="176" width="22" height="18" rx="4"/><rect x="160" y="176" width="22" height="18" rx="4"/>
+    <rect x="192" y="176" width="22" height="18" rx="4"/><rect x="96" y="206" width="22" height="18" rx="4"/>
+    <rect x="128" y="206" width="22" height="18" rx="4"/><rect x="160" y="206" width="22" height="18" rx="4"/>
+    <rect x="96" y="236" width="22" height="18" rx="4"/><rect x="128" y="236" width="22" height="18" rx="4"/>
+  </g>
+  <rect x="128" y="176" width="22" height="18" rx="4" fill="#4f46e5"/>
+  <rect x="192" y="206" width="22" height="18" rx="4" fill="#a5b4fc"/>
+
+  <!-- kartu tugas bertumpuk -->
+  <rect x="246" y="120" width="164" height="44" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <circle cx="270" cy="142" r="10" fill="#4f46e5"/>
+  <path d="M265 142l3.5 3.5 6.5-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="137" width="96" height="10" rx="5" fill="#cbd5e1"/>
+
+  <rect x="262" y="176" width="164" height="44" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <circle cx="286" cy="198" r="10" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="306" y="193" width="80" height="10" rx="5" fill="#e2e8f0"/>
+
+  <rect x="246" y="232" width="164" height="44" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <circle cx="270" cy="254" r="10" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="290" y="249" width="104" height="10" rx="5" fill="#e2e8f0"/>
+
+  <!-- jam & bintang kecil -->
+  <circle cx="392" cy="82" r="24" fill="#f59e0b"/>
+  <circle cx="392" cy="82" r="17" fill="#fff7ed"/>
+  <path d="M392 72v10l7 5" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 300l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#a5b4fc"/>
+</svg>

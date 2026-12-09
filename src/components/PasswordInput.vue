@@ -22,7 +22,7 @@ const visible = ref(false)
     />
     <button
       type="button"
-      class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 hover:text-slate-700"
+      class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"
       :aria-label="visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
       @click="visible = !visible"
     >

@@ -37,15 +37,15 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <Transition enter-active-class="transition duration-200" enter-from-class="opacity-0" leave-active-class="transition duration-150" leave-to-class="opacity-0">
       <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" @click.self="emit('cancel')">
-        <div role="dialog" aria-modal="true" :aria-labelledby="'modal-title'" class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+        <div role="dialog" aria-modal="true" :aria-labelledby="'modal-title'" class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-xl">
           <span
             class="inline-flex h-11 w-11 items-center justify-center rounded-full"
-            :class="variant === 'danger' ? 'bg-red-50 text-red-500' : 'bg-indigo-50 text-indigo-600'"
+            :class="variant === 'danger' ? 'bg-red-50 dark:bg-red-500/10 text-red-500' : 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'"
           >
             <AppIcon :name="icon" :size="22" />
           </span>
-          <h2 id="modal-title" class="mt-4 text-lg font-semibold text-slate-900">{{ title }}</h2>
-          <p v-if="message" class="mt-1.5 text-sm text-slate-500">{{ message }}</p>
+          <h2 id="modal-title" class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">{{ title }}</h2>
+          <p v-if="message" class="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{{ message }}</p>
           <slot />
           <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button v-if="!hideCancel" type="button" class="btn-secondary" @click="emit('cancel')">{{ cancelText }}</button>

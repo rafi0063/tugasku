@@ -35,8 +35,8 @@ function submit() {
 
 <template>
   <AuthCard title="Selamat datang kembali" subtitle="Masuk untuk melanjutkan tugas dan rencana harianmu.">
-    <p v-if="route.query.redirect" class="mb-4 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-700">Masuk dulu untuk membuka daftar tugasmu.</p>
-    <p v-if="errors.general" class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{{ errors.general }}</p>
+    <p v-if="route.query.redirect" class="mb-4 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 px-3 py-2 text-xs text-indigo-700 dark:text-indigo-300">Masuk dulu untuk membuka daftar tugasmu.</p>
+    <p v-if="errors.general" class="mb-4 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">{{ errors.general }}</p>
     <form class="space-y-4" novalidate @submit.prevent="submit">
       <div>
         <label for="login-email" class="form-label">Email</label>
@@ -49,15 +49,15 @@ function submit() {
         <p v-if="errors.password" class="form-error">{{ errors.password }}</p>
       </div>
       <div class="flex items-center justify-between">
-        <label class="inline-flex items-center gap-2 text-sm text-slate-600">
-          <input v-model="form.remember" type="checkbox" class="h-4 w-4 rounded border-slate-300 accent-indigo-600" /> Ingat saya
+        <label class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+          <input v-model="form.remember" type="checkbox" class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 accent-indigo-600" /> Ingat saya
         </label>
-        <button type="button" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700" @click="forgotOpen = true">Lupa kata sandi?</button>
+        <button type="button" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300" @click="forgotOpen = true">Lupa kata sandi?</button>
       </div>
       <button type="submit" class="btn-primary w-full">Masuk</button>
     </form>
-    <p class="mt-6 text-center text-sm text-slate-500">
-      Belum punya akun? <RouterLink to="/daftar" class="font-semibold text-indigo-600 hover:text-indigo-700">Daftar</RouterLink>
+    <p class="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      Belum punya akun? <RouterLink to="/daftar" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">Daftar</RouterLink>
     </p>
 
     <ConfirmModal

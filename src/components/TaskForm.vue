@@ -28,7 +28,7 @@ function submit() {
         type="text"
         maxlength="120"
         placeholder="Tulis tugas baru, misalnya: Membaca bab 3"
-        class="min-w-0 flex-1 rounded-lg px-3 py-2.5 text-base text-slate-900 sm:text-sm placeholder:text-slate-400 focus:bg-slate-50 focus:outline-none"
+        class="min-w-0 flex-1 rounded-lg px-3 py-2.5 text-base text-slate-900 dark:text-slate-100 sm:text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-slate-50 dark:focus:bg-slate-800 focus:outline-none"
         @input="error = ''"
       />
       <button type="submit" class="btn-primary sm:w-36">
