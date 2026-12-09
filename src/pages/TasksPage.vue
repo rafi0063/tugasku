@@ -10,6 +10,7 @@ import { useAuth } from '@/composables/useAuth'
 import { useTasks } from '@/composables/useTasks'
 import { useToast } from '@/composables/useToast'
 import { formatDate } from '@/utils'
+import illustrationUrl from '@/assets/illustrations/fokus.svg'
 
 const { isLoggedIn } = useAuth()
 const { tasks, remainingCount, completedCount, addTask, toggleTask, clearCompleted } = useTasks()
@@ -23,6 +24,16 @@ const visibleTasks = computed(() => {
   if (filter.value === 'active') return tasks.value.filter((t) => !t.done)
   if (filter.value === 'done') return tasks.value.filter((t) => t.done)
   return tasks.value
+})
+
+// Persentase tugas selesai untuk progress bar di header.
+const progress = computed(() => (tasks.value.length ? Math.round((completedCount.value / tasks.value.length) * 100) : 0))
+
+const progressMessage = computed(() => {
+  if (progress.value === 100) return 'Semua tugas tuntas. Hebat!'
+  if (progress.value >= 50) return 'Sudah lewat setengah jalan, sedikit lagi!'
+  if (progress.value > 0) return 'Awal yang bagus, lanjutkan pelan-pelan.'
+  return 'Mulai dari satu tugas kecil dulu.'
 })
 
 const emptyText = computed(() => {
@@ -47,11 +58,33 @@ function handleClear() {
 
 <template>
   <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:py-14">
-    <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-      <AppIcon name="calendar" :size="14" /> {{ today }}
-    </p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Daftar Tugas Hari Ini</h1>
-    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Catat dan selesaikan tugasmu satu per satu</p>
+    <!-- Header berwarna: judul, progres, dan ilustrasi -->
+    <section class="relative overflow-hidden rounded-2xl bg-linear-to-br from-indigo-600 to-violet-600 px-6 py-7 text-white shadow-sm sm:px-8">
+      <!-- lingkaran hiasan di latar -->
+      <span class="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10" aria-hidden="true" />
+      <span class="pointer-events-none absolute -bottom-14 left-1/3 h-32 w-32 rounded-full bg-white/5" aria-hidden="true" />
+
+      <div class="relative flex items-center gap-3 sm:gap-6">
+        <div class="min-w-0 flex-1">
+          <p class="flex items-center gap-1.5 text-xs text-indigo-100">
+            <AppIcon name="calendar" :size="14" /> {{ today }}
+          </p>
+          <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Daftar Tugas Hari Ini</h1>
+          <p class="mt-1 text-sm text-indigo-100">Catat dan selesaikan tugasmu satu per satu</p>
+        </div>
+        <img :src="illustrationUrl" alt="" class="w-20 shrink-0 self-start sm:w-36 sm:self-center md:w-44" width="200" height="160" />
+      </div>
+      <div v-if="isLoggedIn && tasks.length" class="relative mt-5">
+        <div class="flex items-center justify-between text-xs text-indigo-100">
+          <span>Progres</span>
+          <span class="font-semibold text-white">{{ completedCount }} dari {{ tasks.length }} selesai</span>
+        </div>
+        <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-full rounded-full bg-white transition-all duration-500" :style="{ width: `${progress}%` }" />
+        </div>
+        <p class="mt-2 text-xs text-indigo-100">{{ progressMessage }}</p>
+      </div>
+    </section>
 
     <!-- Belum masuk: form tambah tugas diganti ajakan untuk masuk atau daftar. -->
     <div v-if="!isLoggedIn" class="card mt-6 flex flex-col items-center px-6 py-10 text-center">
