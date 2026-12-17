@@ -12,6 +12,13 @@ function initialTheme() {
 
 const theme = ref(initialTheme())
 
+// T1-04: selama pengguna belum memilih sendiri, tema ikut berubah saat setelan sistem berganti
+// (misalnya HP otomatis masuk mode gelap di malam hari).
+const media = window.matchMedia('(prefers-color-scheme: dark)')
+media.addEventListener?.('change', (event) => {
+  if (!localStorage.getItem(THEME_KEY)) theme.value = event.matches ? 'dark' : 'light'
+})
+
 // Tailwind v4 mengaktifkan kelas dark: saat <html> punya class "dark" (lihat @custom-variant di main.css).
 watch(theme, (value) => document.documentElement.classList.toggle('dark', value === 'dark'), { immediate: true })
 

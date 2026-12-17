@@ -2,7 +2,7 @@
 import AppIcon from './AppIcon.vue'
 import { useToast } from '@/composables/useToast'
 
-const { toast, hideToast } = useToast()
+const { toast, hideToast, runAction } = useToast()
 </script>
 
 <template>
@@ -20,6 +20,15 @@ const { toast, hideToast } = useToast()
       >
         <AppIcon :name="toast.type === 'error' ? 'alert' : 'check-circle'" :size="18" :class="toast.type === 'error' ? 'text-red-300' : 'text-emerald-300'" />
         <span>{{ toast.message }}</span>
+        <!-- T1-01: tombol aksi (mis. "Urungkan") agar penghapusan bisa dibatalkan -->
+        <button
+          v-if="toast.action"
+          type="button"
+          class="ml-1 rounded-md px-2 py-1 font-semibold text-indigo-300 hover:bg-white/10 hover:text-indigo-200 focus-visible:outline-2 focus-visible:outline-indigo-300"
+          @click="runAction"
+        >
+          {{ toast.action.label }}
+        </button>
         <button type="button" class="ml-1 text-slate-400 hover:text-white" aria-label="Tutup notifikasi" @click="hideToast">
           <AppIcon name="x" :size="16" />
         </button>
