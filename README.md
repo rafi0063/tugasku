@@ -20,8 +20,8 @@ Daftar akun dulu di halaman **Daftar**. Akun baru otomatis berisi 5 contoh tugas
 | --- | --- | --- |
 | `/` | Beranda | Hero, kartu "Satu langkah hari ini", 3 fitur |
 | `/tentang` | Tentang | Visi dan 3 langkah TugasKu |
-| `/tugas` | Daftar Tugas | Tambah, centang, saring (Semua/Aktif/Selesai), hapus yang selesai. Daftar memakai `v-for` |
-| `/detail/:id` | Detail Tugas | Dynamic route. Tandai selesai, ubah judul/catatan, hapus |
+| `/tugas` | Daftar Tugas | Tambah (dengan tenggat opsional), centang, saring (Semua/Belum selesai/Selesai), hapus yang selesai dengan opsi Urungkan. Tugas diurutkan dari tenggat terdekat |
+| `/detail/:id` | Detail Tugas | Dynamic route. Tandai selesai, ubah judul/catatan/tenggat, hapus (bisa diurungkan) |
 | `/kontak` | Kontak | Form nama, email, pesan dengan validasi |
 | `/masuk` | Masuk | Login, "Ingat saya", lihat/sembunyikan kata sandi |
 | `/daftar` | Daftar Akun | Registrasi dengan validasi kata sandi |

@@ -23,8 +23,10 @@ const menuOpen = ref(false)
 // Toggle tema gelap/terang (disimpan di localStorage oleh useTheme).
 const { theme, toggleTheme } = useTheme()
 const themeLabel = computed(() => (theme.value === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'))
+// T1-04: tombol tema kini punya teks ("Tema gelap"/"Tema terang"), tidak hanya ikon bulan.
+const themeText = computed(() => (theme.value === 'dark' ? 'Tema terang' : 'Tema gelap'))
 const themeBtnClass =
-  'inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+  'inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
 
 // Tutup menu mobile setiap kali halaman berganti.
 watch(() => route.fullPath, () => (menuOpen.value = false))
@@ -61,7 +63,7 @@ function handleLogout() {
 
       <div class="hidden items-center gap-3 md:flex">
         <button type="button" :class="themeBtnClass" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
-          <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="18" />
+          <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="17" /> {{ themeText }}
         </button>
         <template v-if="isLoggedIn">
           <span class="text-sm text-slate-600 dark:text-slate-400">Hai, <span class="font-semibold text-slate-900 dark:text-slate-100">{{ firstName }}</span></span>
@@ -73,8 +75,8 @@ function handleLogout() {
       </div>
 
       <div class="flex items-center gap-1 md:hidden">
-        <button type="button" :class="themeBtnClass" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
-          <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="20" />
+        <button type="button" :class="themeBtnClass" class="px-2.5" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
+          <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="18" /> <span class="text-xs">{{ theme === 'dark' ? 'Terang' : 'Gelap' }}</span>
         </button>
         <button
           type="button"

@@ -39,7 +39,8 @@ const previewTasks = computed(() => {
       <div class="rounded-2xl bg-indigo-50/70 p-5 ring-slate-800 dark:bg-slate-900 dark:ring-1 shadow-[0_20px_50px_-20px_rgba(79,70,229,0.35)] sm:p-6">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Satu langkah hari ini</h2>
-          <span class="text-xs text-slate-400 dark:text-slate-500">{{ isLoggedIn ? 'Tugas aktifmu' : 'Contoh TugasKu' }}</span>
+          <!-- T1-05: slate-400 (±2,6:1) diganti slate-600 agar kontras ≥ 4,5:1 -->
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ isLoggedIn ? 'Tugas aktifmu' : 'Contoh TugasKu' }}</span>
         </div>
         <ul v-if="previewTasks.length" class="mt-4 space-y-3">
           <li v-for="task in previewTasks" :key="task.id" class="flex items-center gap-3 rounded-xl bg-white px-4 py-4 shadow-sm dark:bg-slate-800">
@@ -61,7 +62,7 @@ const previewTasks = computed(() => {
             >
               <AppIcon name="check" :size="12" />
             </span>
-            <span class="text-sm" :class="task.done ? 'text-slate-400 dark:text-slate-500 line-through' : 'text-slate-800 dark:text-slate-200'">{{ task.title }}</span>
+            <span class="text-sm" :class="task.done ? 'text-slate-500 dark:text-slate-400 line-through' : 'text-slate-800 dark:text-slate-200'">{{ task.title }}</span>
           </li>
         </ul>
         <div v-else class="mt-4 flex flex-col items-center rounded-xl bg-white dark:bg-slate-800 px-4 py-6 text-center shadow-sm">

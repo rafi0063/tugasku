@@ -1,11 +1,14 @@
 <script setup>
 import { ref } from 'vue'
 import AppIcon from './AppIcon.vue'
+import { toDateInput } from '@/utils'
 
 const emit = defineEmits(['add'])
 const title = ref('')
 const note = ref('')
+const due = ref('')
 const error = ref('')
+const today = toDateInput()
 
 function submit() {
   const value = title.value.trim()
@@ -13,9 +16,10 @@ function submit() {
     error.value = 'Tulis tugas minimal 3 karakter.'
     return
   }
-  emit('add', value, note.value)
+  emit('add', value, note.value, due.value || null)
   title.value = ''
   note.value = ''
+  due.value = ''
   error.value = ''
 }
 </script>
@@ -36,18 +40,27 @@ function submit() {
       />
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
     </div>
-    <div>
-      <label for="new-task-note" class="form-label">
-        Catatan <span class="font-normal text-slate-400 dark:text-slate-500">(opsional)</span>
-      </label>
-      <input
-        id="new-task-note"
-        v-model="note"
-        type="text"
-        maxlength="300"
-        placeholder="Misalnya: kerjakan latihan nomor 1–5"
-        class="form-input"
-      />
+    <div class="grid gap-4 sm:grid-cols-[1fr_11rem]">
+      <div>
+        <label for="new-task-note" class="form-label">
+          Catatan <span class="font-normal text-slate-500 dark:text-slate-400">(opsional)</span>
+        </label>
+        <input
+          id="new-task-note"
+          v-model="note"
+          type="text"
+          maxlength="300"
+          placeholder="Misalnya: kerjakan latihan nomor 1–5"
+          class="form-input"
+        />
+      </div>
+      <!-- T1-03: tenggat opsional, dipakai untuk mengurutkan daftar -->
+      <div>
+        <label for="new-task-due" class="form-label">
+          Tenggat <span class="font-normal text-slate-500 dark:text-slate-400">(opsional)</span>
+        </label>
+        <input id="new-task-due" v-model="due" type="date" :min="today" class="form-input" />
+      </div>
     </div>
     <div class="flex justify-end">
       <button type="submit" class="btn-primary w-full sm:w-auto">
